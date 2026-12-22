@@ -23,6 +23,12 @@ jobs:
           pip install scons
           python misc/scripts/install_swappy_android.py
 
+      - name: Notcode icon
+        run: |
+          RES=platform/android/java/editor/src/main/res
+          cp main/app_icon.png $RES/mipmap-xxxhdpi/notcode_icon.png
+          sed -i 's#@mipmap/themed_icon#@mipmap/notcode_icon#g' platform/android/java/editor/src/main/AndroidManifest.xml
+
       - name: Build engine
         run: >
           scons platform=android arch=arm64 target=editor
