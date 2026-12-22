@@ -14,7 +14,7 @@ jobs:
           sudo apt-get install -y libglu1-mesa-dev libasound2-dev libpulse-dev
           sudo apt-get install -y libudev-dev libwayland-dev libwayland-bin
       - name: Build
-        run: scons platform=linuxbsd target=editor accesskit=no -j4
+        run: scons platform=linuxbsd target=editor accesskit=no module_raycast_enabled=no -j4
       - uses: actions/upload-artifact@v4
         with:
           name: notcode-editor
