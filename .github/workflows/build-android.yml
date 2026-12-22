@@ -1,0 +1,39 @@
+name: Build Notcode Android
+
+on:
+  workflow_dispatch:
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install tools
+        run: |
+          pip install scons
+          python misc/scripts/install_swappy_android.py
+
+      - name: Build engine
+        run: >
+          scons platform=android arch=arm64 target=editor
+          generate_android_binaries=yes
+          accesskit=no module_raycast_enabled=no -j4
+
+      - name: Build APK
+        working-directory: platform/android/java
+        run: ./gradlew generateGodotEditor
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: notcode-android
+          path: bin/android_editor_builds/**/*.apk
