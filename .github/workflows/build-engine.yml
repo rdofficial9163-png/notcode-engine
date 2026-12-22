@@ -1,0 +1,21 @@
+name: Build Notcode
+on: workflow_dispatch
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential scons pkg-config
+          sudo apt-get install -y libx11-dev libxcursor-dev libxinerama-dev
+          sudo apt-get install -y libxi-dev libxrandr-dev libgl1-mesa-dev
+          sudo apt-get install -y libglu1-mesa-dev libasound2-dev libpulse-dev
+          sudo apt-get install -y libudev-dev libwayland-dev libwayland-bin
+      - name: Build
+        run: scons platform=linuxbsd target=editor accesskit=no -j4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: notcode-editor
+          path: bin/
