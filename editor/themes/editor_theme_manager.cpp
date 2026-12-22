@@ -345,8 +345,8 @@ EditorThemeManager::ThemeConfiguration EditorThemeManager::_create_theme_config(
 				preset_accent_color = Color(0.44, 0.73, 0.98);
 				preset_base_color = Color(0.24, 0.24, 0.24);
 			} else if (config.preset == "Light") {
-				preset_accent_color = Color(0.18, 0.50, 1.00);
-				preset_base_color = Color(0.9, 0.9, 0.9);
+				preset_accent_color = Color(0.74, 0.49, 0.06);
+				preset_base_color = Color(0.98, 0.97, 0.93);
 				preset_contrast = light_contrast;
 				preset_icon_saturation = 1;
 			} else if (config.preset == "Solarized (Dark)") {
