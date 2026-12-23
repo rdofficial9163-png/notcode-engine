@@ -9,6 +9,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Apply Notcode patch
+        run: |
+          git apply notcode.patch
+          cp notcode_icons/*.svg editor/icons/
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
