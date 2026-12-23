@@ -5926,13 +5926,14 @@ diff --git a/editor/notcode_backup.cpp b/editor/notcode_backup.cpp
 new file mode 100644
 --- /dev/null
 +++ b/editor/notcode_backup.cpp
-@@ -0,0 +1,186 @@
+@@ -0,0 +1,187 @@
 +// Notcode: automatic project backups to Documents/NotcodeBackups.
 +
 +#include "core/config/project_settings.h"
 +#include "core/io/dir_access.h"
 +#include "core/io/file_access.h"
 +#include "core/io/zip_io.h"
++#include "core/object/callable_mp.h"
 +#include "core/object/class_db.h"
 +#include "core/os/os.h"
 +#include "core/os/time.h"
@@ -5954,7 +5955,7 @@ new file mode 100644
 +	SpinBox *minutes = nullptr;
 +	SpinBox *keep = nullptr;
 +
-+	Variant _get(const String &p_key, const Variant &p_default) {
++	Variant _pref(const String &p_key, const Variant &p_default) {
 +		return EditorSettings::get_singleton()->get_project_metadata("notcode", p_key, p_default);
 +	}
 +
@@ -5984,9 +5985,9 @@ new file mode 100644
 +			dialog->connect("confirmed", callable_mp(this, &NotcodeBackup::_save_settings));
 +			add_child(dialog);
 +		}
-+		enabled->set_pressed(_get("backup_on", true));
-+		minutes->set_value(_get("backup_minutes", 30));
-+		keep->set_value(_get("backup_keep", 5));
++		enabled->set_pressed(_pref("backup_on", true));
++		minutes->set_value(_pref("backup_minutes", 30));
++		keep->set_value(_pref("backup_keep", 5));
 +		dialog->popup_centered();
 +	}
 +
@@ -6084,7 +6085,7 @@ new file mode 100644
 +			}
 +		}
 +		zips.sort(); // Oldest first, because the name is the date.
-+		for (int i = 0; i < zips.size() - int(_get("backup_keep", 5)); i++) {
++		for (int i = 0; i < zips.size() - int(_pref("backup_keep", 5)); i++) {
 +			da->remove(zips[i]);
 +		}
 +	}
@@ -6103,8 +6104,8 @@ new file mode 100644
 +	}
 +
 +	void _on_timeout() {
-+		timer->start(int(_get("backup_minutes", 30)) * 60);
-+		if (bool(_get("backup_on", true))) {
++		timer->start(int(_pref("backup_minutes", 30)) * 60);
++		if (bool(_pref("backup_on", true))) {
 +			_backup();
 +		}
 +	}
@@ -6117,13 +6118,14 @@ diff --git a/editor/notcode_tools.cpp b/editor/notcode_tools.cpp
 new file mode 100644
 --- /dev/null
 +++ b/editor/notcode_tools.cpp
-@@ -0,0 +1,216 @@
+@@ -0,0 +1,217 @@
 +// Notcode: welcome screen, performance monitor, plugin installer, terminal.
 +
 +#include "core/config/project_settings.h"
 +#include "core/io/dir_access.h"
 +#include "core/io/file_access.h"
 +#include "core/io/zip_io.h"
++#include "core/object/callable_mp.h"
 +#include "core/object/class_db.h"
 +#include "core/os/os.h"
 +#include "editor/editor_node.h"
