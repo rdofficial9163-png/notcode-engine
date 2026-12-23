@@ -9045,7 +9045,7 @@ diff --git a/editor/notcode_anim.cpp b/editor/notcode_anim.cpp
 new file mode 100644
 --- /dev/null
 +++ b/editor/notcode_anim.cpp
-@@ -0,0 +1,607 @@
+@@ -0,0 +1,613 @@
 +// Notcode: running loader and download animation.
 +
 +#include "core/io/http_client.h"
@@ -9628,8 +9628,15 @@ new file mode 100644
 +		add_child(timer);
 +	}
 +
-+	void watch_downloads() {
-+		get_tree()->connect("node_added", callable_mp(this, &NotcodeAnimation::_node_added));
++protected:
++	// The tree only exists after the editor is added to it.
++	void _notification(int p_what) {
++		if (p_what == NOTIFICATION_ENTER_TREE && downloads) {
++			const Callable added = callable_mp(this, &NotcodeAnimation::_node_added);
++			if (!get_tree()->is_connected("node_added", added)) {
++				get_tree()->connect("node_added", added);
++			}
++		}
 +	}
 +};
 +
@@ -9651,5 +9658,4 @@ new file mode 100644
 +	NotcodeAnimation *animation = memnew(NotcodeAnimation);
 +	animation->setup(view, notcode_download_png, sizeof(notcode_download_png), 7, true);
 +	p_parent->add_child(animation);
-+	animation->watch_downloads();
 +}
